@@ -39,6 +39,10 @@ with current dependencies on PHP 8.5.
   coverage). `check` stays as the old name of `code-health`.
 - A 7-day release cooldown for the bundle's own dependency resolution (`config.policy.cooldown`),
   as in the consuming projects. It does not reach an application that requires the bundle.
+- The coding-standard rules and the PHPStan settings come from the shared files under `.dev-kit/`
+  (described in `.dev-kit/standards.md`), the same base the consuming projects use. The bundle's
+  three own style rules and three PHPStan switches stay, each with its reason; no file was
+  reformatted and PHPStan reports as before. `.dev-kit/` is not part of the dist archive.
 
 ## [5.2.0] — 2026-09-14
 

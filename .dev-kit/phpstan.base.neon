@@ -1,0 +1,32 @@
+# The shared PHPStan base (dev-kit, `.dev-kit/standards.md` § Static analysis).
+#
+# A copy from the kit: change it in the kit, never here. A repository's own PHPStan file
+# includes it first and adds what only it knows (paths, tmpDir, extensions' settings, a
+# baseline, ignores with their reason):
+#
+#     includes:
+#         - .dev-kit/phpstan.base.neon
+#
+# Needs phpstan/phpstan-strict-rules with phpstan/extension-installer: without that extension
+# PHPStan does not know the `strictRules` parameters and stops.
+parameters:
+    level: max
+    strictRules:
+        disallowedLooseComparison: true
+        booleansInConditions: true
+        uselessCast: true
+        requireParentConstructorCall: true
+        disallowedBacktick: true
+        disallowedEmpty: true
+        disallowedImplicitArrayCreation: true
+        disallowedShortTernary: true
+        overwriteVariablesWithLoop: true
+        closureUsesThis: true
+        matchingInheritedMethodNames: true
+        numericOperandsInArithmeticOperators: true
+        strictFunctionCalls: true
+        dynamicCallOnStaticMethod: true
+        switchConditionsMatchingType: true
+        noVariableVariables: true
+        strictArrayFilter: true
+        illegalConstructorMethodCall: true

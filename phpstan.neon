@@ -1,38 +1,21 @@
+includes:
+    # Level max and the strict rules, then the stricter tier for packages
+    # (.dev-kit/standards.md § 5).
+    - .dev-kit/phpstan.base.neon
+    - .dev-kit/phpstan.package.neon
+
 parameters:
-    level: max
     scanFiles:
         - vendor/symfony/dependency-injection/Loader/Configurator/ContainerConfigurator.php
     tmpDir: var/cache/phpstan
     paths:
       - src
       - tests
-    checkMissingOverrideMethodAttribute: true
-    checkBenevolentUnionTypes: true
-    checkMissingCallableSignature: true
+    # Stated although level max implies them, so a lower level given on the command line
+    # cannot switch them off.
     checkImplicitMixed: true
     checkExplicitMixed: true
-    reportUnmatchedIgnoredErrors: true
     treatPhpDocTypesAsCertain: true
-    checkTooWideReturnTypesInProtectedAndPublicMethods: true
-    strictRules:
-        disallowedLooseComparison: true
-        booleansInConditions: true
-        uselessCast: true
-        requireParentConstructorCall: true
-        disallowedBacktick: true
-        disallowedEmpty: true
-        disallowedImplicitArrayCreation: true
-        disallowedShortTernary: true
-        overwriteVariablesWithLoop: true
-        closureUsesThis: true
-        matchingInheritedMethodNames: true
-        numericOperandsInArithmeticOperators: true
-        strictFunctionCalls: true
-        dynamicCallOnStaticMethod: true
-        switchConditionsMatchingType: true
-        noVariableVariables: true
-        strictArrayFilter: true
-        illegalConstructorMethodCall: true
     ignoreErrors:
         - message: '#Dynamic call to static method PHPUnit\\Framework\\Assert::[a-zA-Z0-9_]+\(\)#'
           path: tests/

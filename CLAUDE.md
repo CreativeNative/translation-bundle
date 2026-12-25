@@ -26,6 +26,7 @@ Symfony bundle for multilingual entity translations stored in the same table —
 
 ## Workflow
 
+- The coding standard, the PHPStan settings and the rules for tests and releases are the ones of `.dev-kit/standards.md`. The files under `.dev-kit/` are copies from a shared kit, recorded in `.claude/dev-kit.lock.json`: they are changed there, never here. What this bundle adds (three style rules, three PHPStan switches) is in `.php-cs-fixer.dist.php` and `phpstan.neon`, each with its reason.
 - Before starting any larger change, run `docker exec php composer update` first. `composer.lock` is gitignored, so CI always resolves dependencies fresh — a stale local `vendor/` can hide errors (e.g. newer PHPStan rules) that only surface in CI.
 - Before every commit: run `docker exec php composer code-health` (cs-fix + stan + test + doc-claims) and stage any resulting changes. All three must pass: 0 PHPStan errors, 100% code coverage.
 - Research: prefer the Context7 MCP server (`resolve-library-id` + `query-docs`) over fetching websites

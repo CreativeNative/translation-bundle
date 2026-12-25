@@ -1,0 +1,20 @@
+# The stricter PHPStan tier for a package and for every new repository (dev-kit,
+# `.dev-kit/standards.md` § Static analysis). Included after the base:
+#
+#     includes:
+#         - .dev-kit/phpstan.base.neon
+#         - .dev-kit/phpstan.package.neon
+#
+# A copy from the kit: change it in the kit, never here.
+#
+# A package is read and extended by code its authors never see, so what an application can
+# leave to its own tests is checked here: every override is marked, every callable says what
+# it takes, no return type is wider than what is returned, and an ignore that no longer
+# matches anything is an error (so a stale ignore cannot hide the next real finding).
+# No baseline: a package starts clean and stays clean.
+parameters:
+    checkMissingOverrideMethodAttribute: true
+    checkBenevolentUnionTypes: true
+    checkMissingCallableSignature: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    reportUnmatchedIgnoredErrors: true
