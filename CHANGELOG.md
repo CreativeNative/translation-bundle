@@ -37,6 +37,8 @@ with current dependencies on PHP 8.5.
 - Composer scripts carry the names the consuming projects use: `gate` (read-only: `cs-check`,
   `stan`, `test`, `doc-claims`), `code-health` (the same with `cs-fix`) and `test-fast` (no
   coverage). `check` stays as the old name of `code-health`.
+- A 7-day release cooldown for the bundle's own dependency resolution (`config.policy.cooldown`),
+  as in the consuming projects. It does not reach an application that requires the bundle.
 
 ## [5.2.0] — 2026-09-14
 
