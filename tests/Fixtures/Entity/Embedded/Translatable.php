@@ -6,7 +6,6 @@ namespace Tmi\TranslationBundle\Fixtures\Entity\Embedded;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Fixtures\Entity\Embedded\AddressWithEmptyAndSharedProperty;
 use Tmi\TranslationBundle\Doctrine\Attribute\EmptyOnTranslate;
 use Tmi\TranslationBundle\Doctrine\Attribute\SharedAmongstTranslations;
 use Tmi\TranslationBundle\Doctrine\Model\TranslatableInterface;
@@ -24,7 +23,7 @@ class Translatable implements TranslatableInterface
 
     // Normal Address: no special attributes, will be cloned on translation
     #[ORM\Embedded(class: Address::class)]
-    private Address|AddressWithEmptyAndSharedProperty|null $address;
+    private Address|null $address;
 
     // Address with #[EmptyOnTranslate]: will be emptied on translation
     #[EmptyOnTranslate]
@@ -48,12 +47,12 @@ class Translatable implements TranslatableInterface
         return $this->id;
     }
 
-    public function getAddress(): Address|AddressWithEmptyAndSharedProperty|null
+    public function getAddress(): Address|null
     {
         return $this->address;
     }
 
-    public function setAddress(Address|AddressWithEmptyAndSharedProperty|null $address = null): self
+    public function setAddress(Address|null $address = null): self
     {
         $this->address = $address;
 

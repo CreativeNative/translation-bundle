@@ -172,21 +172,13 @@ final class TmiTranslationExtensionTest extends IntegrationTestCase
      */
     public function testLoadRegistersTypeWhenNotYetRegistered(): void
     {
-        $registry   = Type::getTypeRegistry();
-        $reflection = new \ReflectionProperty($registry, 'instances');
-
-        /** @var array<string, Type> $original */
-        $original = $reflection->getValue($registry);
-
-        // Temporarily remove the tuuid type
-        $modified = $original;
-        unset($modified[TuuidType::NAME]);
-        $reflection->setValue($registry, $modified);
-
-        // Also remove from reverse index
-        $reverseReflection = new \ReflectionProperty($registry, 'instancesReverseIndex');
-        /** @var array<int, string> $originalReverse */
-        $originalReverse = $reverseReflection->getValue($registry);
+        // A process that has not registered the type yet: DBAL builds a fresh registry with the
+        // built-in types on the next access. The registry object itself is swapped, not its
+        // contents -- its private fields were renamed in DBAL 4.6 (`instances` became
+        // `typeObjects` + `typesMap`), the one static slot that holds it has not changed.
+        $slot     = new \ReflectionProperty(Type::class, 'typeRegistry');
+        $original = $slot->getValue();
+        $slot->setValue(null, null);
 
         try {
             self::assertFalse(Type::hasType(TuuidType::NAME), 'TuuidType should be unregistered');
@@ -199,8 +191,7 @@ final class TmiTranslationExtensionTest extends IntegrationTestCase
             self::assertInstanceOf(TuuidType::class, Type::getType(TuuidType::NAME));
         } finally {
             // Restore original state to avoid polluting other tests
-            $reflection->setValue($registry, $original);
-            $reverseReflection->setValue($registry, $originalReverse);
+            $slot->setValue(null, $original);
         }
     }
 

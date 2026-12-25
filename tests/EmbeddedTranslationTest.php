@@ -6,11 +6,12 @@ namespace Tmi\TranslationBundle\Test;
 
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\OptimisticLockException;
-use Fixtures\Entity\Embedded\AddressWithEmptyAndSharedProperty;
 use Tmi\TranslationBundle\Doctrine\Attribute\EmptyOnTranslate;
 use Tmi\TranslationBundle\Doctrine\Attribute\SharedAmongstTranslations;
 use Tmi\TranslationBundle\Fixtures\Entity\Embedded\Address;
+use Tmi\TranslationBundle\Fixtures\Entity\Embedded\AddressWithEmptyAndSharedProperty;
 use Tmi\TranslationBundle\Fixtures\Entity\Embedded\Translatable;
+use Tmi\TranslationBundle\Fixtures\Entity\Embedded\TranslatableWithAttributedAddress;
 
 /**
  * Integration tests for embedded entities translation.
@@ -42,7 +43,6 @@ final class EmbeddedTranslationTest extends IntegrationTestCase
         // Per-property resolution: unattributed properties reset to class defaults (null)
         $translatedAddress = $translated->getAddress();
         self::assertNotNull($translatedAddress);
-        self::assertInstanceOf(Address::class, $translatedAddress);
         self::assertNull($translatedAddress->getStreet());
         self::assertNull($translatedAddress->getPostalCode());
         self::assertNull($translatedAddress->getCity());
@@ -129,31 +129,31 @@ final class EmbeddedTranslationTest extends IntegrationTestCase
             ->setCity('Normal City') // normal
             ->setCountry('Shared Country'); // #[SharedAmongstTranslations]
 
-        $entity = $this->createTranslatableEntity(address: $address);
+        // Its own entity: an embedded property holds the class it is mapped to and no other.
+        $entity = new TranslatableWithAttributedAddress();
+        $entity->setLocale('en_US');
+        $entity->setAddress($address);
+        $this->entityManager()->persist($entity);
 
-        $translated = $this->translateAndPersist($entity);
+        $translated = $this->translator()->translate($entity, self::TARGET_LOCALE);
+        self::assertInstanceOf(TranslatableWithAttributedAddress::class, $translated);
+        $this->entityManager()->persist($translated);
+        $this->entityManager()->flush();
 
         // Original entity should NOT be NULL
-        $entityAddress = $entity->getAddress();
-        self::assertInstanceOf(AddressWithEmptyAndSharedProperty::class, $entityAddress);
-        self::assertSame('Empty Street', $entityAddress->getStreet());
-
-        self::assertSame('no Setter', $entityAddress->getNoSetter());
-        $translatedAddress2 = $translated->getAddress();
-        self::assertNotNull($translatedAddress2);
-        self::assertInstanceOf(AddressWithEmptyAndSharedProperty::class, $translatedAddress2);
-        self::assertNull($translatedAddress2->getNoSetter());
+        $entityAddr = $entity->getAddress();
+        self::assertNotNull($entityAddr);
+        self::assertSame('Empty Street', $entityAddr->getStreet());
+        self::assertSame('no Setter', $entityAddr->getNoSetter());
 
         // Translated entity should NOT be NULL
-        self::assertNotNull($translated->getAddress());
-
-        // Property marked #[EmptyOnTranslate] is null in translated entity
-        self::assertNull($translated->getAddress()->getStreet());
-
-        $entityAddr = $entity->getAddress();
-        self::assertInstanceOf(AddressWithEmptyAndSharedProperty::class, $entityAddr);
         $translatedAddr = $translated->getAddress();
-        self::assertInstanceOf(AddressWithEmptyAndSharedProperty::class, $translatedAddr);
+        self::assertNotNull($translatedAddr);
+
+        // Properties marked #[EmptyOnTranslate] are null in the translated entity,
+        // the one without a setter included
+        self::assertNull($translatedAddr->getNoSetter());
+        self::assertNull($translatedAddr->getStreet());
 
         self::assertNotSame(
             $entityAddr->getStreet(),
@@ -183,7 +183,7 @@ final class EmbeddedTranslationTest extends IntegrationTestCase
      * @throws ORMException
      */
     private function createTranslatableEntity(
-        Address|AddressWithEmptyAndSharedProperty|null $address = null,
+        Address|null $address = null,
         bool $shared = false,
         bool $emptyOnTranslate = false,
     ): Translatable {
@@ -192,12 +192,10 @@ final class EmbeddedTranslationTest extends IntegrationTestCase
 
         $address ??= new Address();
 
-        // Narrow the address type for methods that only accept Address
-        $narrowedAddress = $address instanceof Address ? $address : null;
         if ($shared) {
-            $entity->setSharedAddress($narrowedAddress);
+            $entity->setSharedAddress($address);
         } elseif ($emptyOnTranslate) {
-            $entity->setEmptyAddress($narrowedAddress);
+            $entity->setEmptyAddress($address);
         } else {
             $entity->setAddress($address);
         }

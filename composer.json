@@ -94,12 +94,30 @@
             "vendor/bin/php-cs-fixer fix"
         ],
         "stan": "vendor/bin/phpstan analyse --memory-limit=512M --ansi",
-        "check": [
+        "test-fast": [
+            "XDEBUG_MODE=off vendor/bin/phpunit --no-coverage"
+        ],
+        "gate": [
+            "@cs-check",
+            "@stan",
+            "@test",
+            "@doc-claims"
+        ],
+        "code-health": [
             "@cs-fix",
             "@stan",
             "@test",
             "@doc-claims"
-        ]
+        ],
+        "check": "@code-health"
+    },
+    "scripts-descriptions": {
+        "gate": "The full check, read-only: style, PHPStan, tests with coverage, documented counts.",
+        "code-health": "The same steps with the style fixer; it rewrites files.",
+        "check": "Old name of code-health.",
+        "test": "PHPUnit with coverage and the JUnit log doc-claims reads.",
+        "test-fast": "PHPUnit without coverage.",
+        "doc-claims": "Compares the test counts stated in README.md and llms.md with the last run."
     },
     "config": {
         "allow-plugins": {

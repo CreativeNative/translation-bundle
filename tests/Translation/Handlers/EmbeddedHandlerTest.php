@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tmi\TranslationBundle\Test\Translation\Handlers;
 
-use Fixtures\Entity\Embedded\AddressWithEmptyAndSharedProperty;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -12,6 +11,7 @@ use Psr\Log\LoggerInterface;
 use Tmi\TranslationBundle\Exception\ClassLevelAttributeConflictException;
 use Tmi\TranslationBundle\Exception\ValidationException;
 use Tmi\TranslationBundle\Fixtures\Entity\Embedded\Address;
+use Tmi\TranslationBundle\Fixtures\Entity\Embedded\AddressWithEmptyAndSharedProperty;
 use Tmi\TranslationBundle\Fixtures\Entity\Embedded\ConflictClassEmbeddable;
 use Tmi\TranslationBundle\Fixtures\Entity\Embedded\EmptyClassEmbeddable;
 use Tmi\TranslationBundle\Fixtures\Entity\Embedded\SharedClassEmbeddable;
@@ -20,10 +20,6 @@ use Tmi\TranslationBundle\Translation\Handlers\DoctrineObjectHandler;
 use Tmi\TranslationBundle\Translation\Handlers\EmbeddedHandler;
 use Tmi\TranslationBundle\Translation\TypeDefaultResolver;
 use Tmi\TranslationBundle\Utils\AttributeHelper;
-
-// AddressWithEmptyAndSharedProperty uses non-standard namespace (Fixtures\Entity\Embedded)
-// without PSR-4 mapping, so we need to require it explicitly for unit tests.
-require_once __DIR__.'/../../Fixtures/Entity/Embedded/AddressWithEmptyAndSharedProperty.php';
 
 #[AllowMockObjectsWithoutExpectations]
 #[CoversClass(EmbeddedHandler::class)]

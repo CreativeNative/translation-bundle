@@ -12,6 +12,32 @@ Only the 4.x line and later is supported. Entries for 1.x–3.x are deliberately
 migration paths are kept in [`UPGRADING.md`](UPGRADING.md#archive--unsupported-upgrade-paths)
 and their notes in the GitHub releases.
 
+## [Unreleased]
+
+Nothing changes for an application: `src/` is untouched. The bundle's own tests and tooling follow
+the dependencies that were released after 5.2.0, found by installing the bundle into its consumers
+with current dependencies on PHP 8.5.
+
+### Fixed
+
+- The test suite on `doctrine/orm` 3.8 with PHP 8.4+: a fixture put an
+  `AddressWithEmptyAndSharedProperty` into a property mapped as `#[Embedded(class: Address::class)]`.
+  ORM 3.8 asks the mapped class about the embedded object and answers a foreign class with a
+  `TypeError`. The embeddable has its own entity now (`TranslatableWithAttributedAddress`) and its
+  PSR-4 namespace, so the `require_once` in `EmbeddedHandlerTest` is gone.
+- The test suite on `doctrine/dbal` 4.6: one test reached into `TypeRegistry::$instances`, a
+  private field 4.6 renamed. It swaps the registry object instead of editing its contents.
+- PHPStan on `doctrine/dbal` 4.6, which deprecates `Type::hasType()`, `::addType()` and
+  `::getType()`. The bundle keeps the static calls while it supports `dbal ^4.2`, where the
+  connection's type provider does not exist; the ignore in `phpstan.neon` says so. The declarative
+  registration (`doctrine.dbal.types`, prepended by the bundle) is already in place.
+
+### Changed
+
+- Composer scripts carry the names the consuming projects use: `gate` (read-only: `cs-check`,
+  `stan`, `test`, `doc-claims`), `code-health` (the same with `cs-fix`) and `test-fast` (no
+  coverage). `check` stays as the old name of `code-health`.
+
 ## [5.2.0] — 2026-09-14
 
 A hardening release: the audit and the bug hunt that followed 5.1, built out. Five proven bug
