@@ -51,6 +51,11 @@ An application adds, under these names where it has the thing: `stan-file -- <fi
 A repository that calls one of these differently renames it. Tooling does not learn a second
 name. A gate is judged by its **exit code**, never through a pipe.
 
+An entry script (a runner, a deploy step, anything that pulls, sends, crawls or commits) reads
+its arguments before its first step: `--help` and an unknown argument print the usage and start
+nothing, and a test says so. Whether code still loads is what the tests show; a job is never
+started to find out.
+
 ## 4. Coding standard
 
 - One rule set for all: `.dev-kit/php-cs-fixer.rules.php` (PSR-12 and the Symfony set, plus the
