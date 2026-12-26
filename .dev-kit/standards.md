@@ -29,9 +29,18 @@ The kind is one line in the repository's `.claude/dev-kit.json`.
 - **A release must be 7 days old before a package manager resolves it:**
   `config.policy.cooldown.period: "7 days"` in `composer.json`, `min-release-age` for npm, exact
   pins for pip. It is never bypassed on one's own decision. A security release that is needed
-  sooner is taken on the owner's word, for that one package. The cooldown counts for one's own
-  packages too: a new tag reaches the applications 7 days later, unless the owner has exempted
-  the vendor in `policy.cooldown.ignore`, with the reason written next to it.
+  sooner is taken on the owner's word, for that one package.
+- **An application exempts the owner's own packages from the cooldown** (decided 2026-12-26):
+  `"ignore": {"<own vendor>/*": "<reason>"}` next to the period. The seven days work because
+  other users notice a bad release in that time; nobody else uses these packages, and a
+  version of them exists only when the owner tagged it after `release-check` was green in every
+  consumer. The exemption covers the named packages, not what they require. Nothing else is
+  exempted, and `check` reports an entry without a vendor or without a reason. What is left is
+  a taken-over account at the code host or the package registry: two-factor sign-in on both.
+- **A package keeps the cooldown although it has no lockfile** (decided 2026-12-26). While a
+  security release one of its dependencies needs is younger than seven days, a fresh
+  `composer update` there fails and the package's CI is red. That is accepted: it holds up work
+  on the package for a few days, no application and no server.
 - A dependency is added for a reason that is written in the commit message. Development tools
   live in `require-dev`.
 
@@ -107,6 +116,11 @@ started to find out.
   framework and the package only *(by review)*.
 - A package's own tests can stay green while a consumer breaks (a class made `final` that an
   application extends). That is what `release-check` is for; the package's CI cannot see it.
+- **An application names its tests for a package by a filter** (decided 2026-12-26):
+  `releaseCheck.tests` in `.claude/dev-kit.json` holds the `--filter` pattern, not a PHPUnit
+  group. No test file carries a marker, and a new test whose name fits is in by itself. A test
+  for the package whose name does not fit is missing without a sound: when one is added, look
+  at the pattern. A new feature or a break runs the consumer's whole gate anyway (section 7).
 
 ## 7. Releasing a package
 
