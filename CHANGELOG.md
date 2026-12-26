@@ -20,6 +20,11 @@ with current dependencies on PHP 8.5.
 
 ### Fixed
 
+- `composer.json` names three things `src/` uses and only got through other packages:
+  `ext-tokenizer` (the attribute validation reads class files with `PhpToken`),
+  `symfony/http-foundation` (`Request` in the locale filter) and
+  `symfony/event-dispatcher-contracts` (`Event` as the base of `TranslateEvent`). Every
+  application that runs the bundle has all three already; found by ComposerRequireChecker.
 - The test suite on `doctrine/orm` 3.8 with PHP 8.4+: a fixture put an
   `AddressWithEmptyAndSharedProperty` into a property mapped as `#[Embedded(class: Address::class)]`.
   ORM 3.8 asks the mapped class about the embedded object and answers a foreign class with a
