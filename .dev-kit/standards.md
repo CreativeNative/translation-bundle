@@ -29,7 +29,9 @@ The kind is one line in the repository's `.claude/dev-kit.json`.
 - **A release must be 7 days old before a package manager resolves it:**
   `config.policy.cooldown.period: "7 days"` in `composer.json`, `min-release-age` for npm, exact
   pins for pip. It is never bypassed on one's own decision. A security release that is needed
-  sooner is taken on the owner's word, for that one package.
+  sooner is taken on the owner's word, for that one package. The cooldown counts for one's own
+  packages too: a new tag reaches the applications 7 days later, unless the owner has exempted
+  the vendor in `policy.cooldown.ignore`, with the reason written next to it.
 - A dependency is added for a reason that is written in the commit message. Development tools
   live in `require-dev`.
 
@@ -113,6 +115,9 @@ started to find out.
    package's own tests and PHPStan with fresh dependencies on the consumer's PHP, the candidate
    installed into a copy of the consumer, the consumer's full PHPStan and its tests for the
    package. A new feature or a break also runs the consumer's whole gate (`--stage 3`).
+   The same run reads the package against its own promises: it uses only what it requires
+   (`require`), its public API is unchanged since the last tag unless the release is a new
+   major (`api`), and its tests pass on the lowest versions its constraints admit (`lowest`).
 3. `CHANGELOG.md` has the entry ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/));
    the version follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A breaking
    change has its migration steps written before the tag.
@@ -132,6 +137,9 @@ it supports a range of a framework, on the lowest and the highest set of depende
   customer data, credentials or incident details.
 
 ## 9. A new repository joins like this
+
+`node sync.mjs checklist app` (or `package`) in the kit prints these steps together with every
+lesson that holds for that kind of repository. Start from that list.
 
 1. Add `.claude/dev-kit.json` with at least `"kind"` (and, for an application, its PHP
    container and gate script).
