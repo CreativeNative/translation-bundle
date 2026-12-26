@@ -14,8 +14,8 @@ declare(strict_types=1);
  *         // additions of this repository, each with its reason
  *     ])
  *
- * The set is the one TMI, NRP and AK had each written out by hand and kept identical; it is
- * here so that it cannot drift and a new repository does not start from a guess.
+ * The set is the one three applications had each written out by hand and kept identical; it
+ * is here so that it cannot drift and a new repository does not start from a guess.
  */
 
 return [
