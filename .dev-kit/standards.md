@@ -176,10 +176,17 @@ lesson that holds for that kind of repository. Start from that list.
   third-party action pinned to a commit with its version as a comment. It runs the standard
   scripts of section 3, not commands of its own. A new package starts from the kit's
   `templates/ci-package.yml`.
-- **A skill** under `.claude/skills` has an entry in `skills.lock.json` that says where it came
-  from; `node bin/skills-sync.mjs check` compares with the source, an update is reviewed like
-  a dependency bump. Skills are never installed into a user's personal skills folder: a
-  personal skill of the same name wins over the project's, silently.
+- **A third-party skill** comes from the kit's skill archive: a repository names the skills it
+  takes under `skills` in `.claude/dev-kit.json` and gets them with the kit's install, the same
+  content everywhere. It is updated in the archive (`node bin/skills-sync.mjs check` and
+  `update` there, reviewed like a dependency bump), never in a repository. A skill written for
+  one repository stays there, recorded as `own` in its `skills.lock.json`. Skills are never
+  installed into a user's personal skills folder: a personal skill of the same name wins over
+  the project's, silently.
+- **An MCP server** comes from the kit's catalogue: a repository names its servers under
+  `mcpServers` in `.claude/dev-kit.json` and its `.mcp.json` is generated. The package a server
+  starts from is pinned to an exact version, and a secret is the name of an environment
+  variable, never a value in a file.
 - **A deploy script** sources `bin/deploy-lib.sh` for the primitives it shares with the other
   projects and does not define them again. Its last line is `DEPLOY: DONE <sha>` or
   `DEPLOY: FAIL <reason>`. A change to a deploy script goes live together with a deploy

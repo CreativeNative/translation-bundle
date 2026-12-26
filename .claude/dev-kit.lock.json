@@ -1,9 +1,9 @@
 {
   "$comment": "Written by the dev-kit (node sync.mjs install). Do not edit by hand.",
-  "kitVersion": "0.6.6",
-  "kitCommit": "b5ec06f26b762d35e901422bbe6ec6d385ff66c2",
+  "kitVersion": "0.7.0",
+  "kitCommit": "dc4d18dad955e7e34a1e19ac1e160fde13425873",
   "files": {
-    ".dev-kit/standards.md": "e0f54e75e857bdba32103a1a812af4743d0d89c3f5b9a28dda186b5c14de856d",
+    ".dev-kit/standards.md": "a0293408559d44140b82b6c6c15ddbb154b7e9bafeaa763b00a427f34d56148a",
     ".dev-kit/php-cs-fixer.rules.php": "a26636e3c9414fb09087a480b41dc4b74654fd50ba0cee73e5287e7fe801547c",
     ".dev-kit/phpstan.base.neon": "625511b5d1d93f1e1dcbcc2791f01a68d1eca9a00bea6b662c6745be8597730f",
     ".dev-kit/phpstan.package.neon": "ea7f1542657f8e97b9917c033d869ea32a63a4914131f11c2a3cd0c3fbc8e4e0"
