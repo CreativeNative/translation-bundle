@@ -1,6 +1,6 @@
 {
   "$comment": "Written by the dev-kit (node sync.mjs install). Do not edit by hand.",
-  "kitVersion": "0.7.4",
+  "kitVersion": "0.8.0",
   "kitCommit": "c120d5b080edb31e756bd9e65569a6c599566546",
   "files": {
     ".dev-kit/standards.md": "a0293408559d44140b82b6c6c15ddbb154b7e9bafeaa763b00a427f34d56148a",
