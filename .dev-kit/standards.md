@@ -127,6 +127,11 @@ A package ships only what an application needs: tests, CI, tool configuration an
 are `export-ignore` in `.gitattributes`. Its CI runs on every supported PHP version and, when
 it supports a range of a framework, on the lowest and the highest set of dependencies.
 
+While a package is being changed, `node package-dev.mjs on <vendor/package>` in the kit puts
+its working tree into the applications' containers, and `off` puts the locked version back. An
+application's `composer.json` is never pointed at a local checkout: that change does not
+install anywhere else.
+
 ## 8. Commits and pushes
 
 - A commit message says what changed and why, in English, with a type prefix (`feat`, `fix`,
@@ -149,6 +154,22 @@ lesson that holds for that kind of repository. Start from that list.
 4. Run `node sync.mjs check <name>` until it reports nothing, then `composer gate`.
 5. A package also gets an entry in the kit's `packages.local.json`, and every consumer names
    its tests for the package under `releaseCheck.tests` in its own `.claude/dev-kit.json`.
+
+## 10. Workflows, skills and deploy scripts
+
+- **A CI workflow** has a top-level `permissions` block (read, unless a job needs more), a
+  `concurrency` group that cancels the older run, `timeout-minutes` on every job, and every
+  third-party action pinned to a commit with its version as a comment. It runs the standard
+  scripts of section 3, not commands of its own. A new package starts from the kit's
+  `templates/ci-package.yml`.
+- **A skill** under `.claude/skills` has an entry in `skills.lock.json` that says where it came
+  from; `node bin/skills-sync.mjs check` compares with the source, an update is reviewed like
+  a dependency bump. Skills are never installed into a user's personal skills folder: a
+  personal skill of the same name wins over the project's, silently.
+- **A deploy script** sources `bin/deploy-lib.sh` for the primitives it shares with the other
+  projects and does not define them again. Its last line is `DEPLOY: DONE <sha>` or
+  `DEPLOY: FAIL <reason>`. A change to a deploy script goes live together with a deploy
+  somebody watches.
 
 ## Exceptions
 
